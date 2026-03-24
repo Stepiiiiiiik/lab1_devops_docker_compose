@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:15-alpine
+    env_file:
+      - .env
+    restart: unless-stopped
+    volumes:
+      - pg_data:/var/lib/postgresql/data    
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    networks:
+      - db_network
+
+  app:
+    build: .
+    restart: unless-stopped
+    networks:
+      - app_network
+
+volumes:
+  pg_data:
+
+networks:
+  db_network:
+    driver: bridge
+  app_network:
+    driver: bridge

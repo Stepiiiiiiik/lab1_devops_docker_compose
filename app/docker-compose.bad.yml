@@ -1,0 +1,12 @@
+services:
+  db:
+    image: postgres:15-apline
+    environment:
+      - POSTGRES_USER=super_puper_user_67
+      - POSTRGES_PASSWORD=mega_nadezhniy_parol_nikto_ne_ugadaet
+    ports:
+      - "5432:5432"
+
+  app:
+    build: .
+    
